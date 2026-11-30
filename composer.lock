@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "554ec71f93d29379783d296bbd1d0d3c",
+    "content-hash": "321fd825150bdcfcb5e4c0d2e1204619",
     "packages": [
         {
             "name": "99designs/http-signatures",
@@ -1000,6 +1000,62 @@
                 "rss": "https://github.com/craftcms/cms/releases.atom"
             },
             "time": "2026-05-28T15:44:06+00:00"
+        },
+        {
+            "name": "craftcms/contact-form",
+            "version": "3.2.0",
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/craftcms/contact-form/zipball/8678678502865e0416262d6ee13f77c6c1020b15",
+                "reference": "8678678502865e0416262d6ee13f77c6c1020b15",
+                "shasum": ""
+            },
+            "require": {
+                "craftcms/cms": "^4.0.0-beta.1|^5.0.0-beta.1|^6.0.0-beta.1",
+                "php": "^8.0.2"
+            },
+            "suggest": {
+                "craftcms/yii2-adapter": "Required to use Contact Form with Craft CMS 6."
+            },
+            "type": "craft-plugin",
+            "extra": {
+                "name": "Contact Form",
+                "handle": "contact-form",
+                "documentationUrl": "https://github.com/craftcms/contact-form/tree/master/README.md",
+                "components": {
+                    "mailer": "craft\\contactform\\Mailer"
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "craft\\contactform\\": "src/"
+                }
+            },
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Pixel & Tonic",
+                    "homepage": "https://pixelandtonic.com/"
+                }
+            ],
+            "description": "Add a simple contact form to your Craft CMS site",
+            "keywords": [
+                "cms",
+                "contact",
+                "craftcms",
+                "form",
+                "yii2"
+            ],
+            "support": {
+                "email": "support@craftcms.com",
+                "issues": "https://github.com/craftcms/contact-form/issues?state=open",
+                "source": "https://github.com/craftcms/contact-form",
+                "docs": "https://github.com/craftcms/contact-form",
+                "rss": "https://github.com/craftcms/contact-form/commits/3.x.atom"
+            },
+            "time": "2026-11-10T16:32:37+00:00"
         },
         {
             "name": "craftcms/flysystem",
@@ -9516,13 +9572,13 @@
     ],
     "aliases": [],
     "minimum-stability": "dev",
-    "stability-flags": [],
+    "stability-flags": {},
     "prefer-stable": true,
     "prefer-lowest": false,
-    "platform": [],
-    "platform-dev": [],
+    "platform": {},
+    "platform-dev": {},
     "platform-overrides": {
         "php": "8.2"
     },
-    "plugin-api-version": "2.6.0"
+    "plugin-api-version": "2.9.0"
 }

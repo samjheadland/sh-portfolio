@@ -1,0 +1,51 @@
+{% extends "_layouts/default" %}
+
+{#
+	Contact Form plugin: on a failed send, the plugin re-renders this page with
+	the posted values in a `submission` model (and its validation errors).
+#}
+{% macro errors(submission, field) %}
+	{% if submission %}
+		{% for error in submission.getErrors(field) %}
+			<p class="text-sm text-red-400 mt-1">{{ error }}</p>
+		{% endfor %}
+	{% endif %}
+{% endmacro %}
+
+{% block content %}
+{% set submission = submission ?? null %}
+<div class="container text-white mx-auto py-10 max-w-xl">
+	<h1 class="font-bold py-6">{{ entry.title }}</h1>
+
+	{# The success message is shown by the flash banner in _layouts/default #}
+	<form method="post" class="flex flex-col gap-5">
+		{{ csrfInput() }}
+		{{ actionInput('contact-form/send') }}
+		{{ redirectInput(entry.url) }}
+		{{ successMessageInput('Thanks — I’ll be in touch soon.') }}
+
+		<div>
+			<label for="fromName" class="block font-bold mb-1">Name</label>
+			<input id="fromName" name="fromName" type="text" required autocomplete="name"
+				value="{{ submission.fromName ?? '' }}" class="w-full px-4 py-3 rounded bg-white/5 border border-white/20">
+			{{ _self.errors(submission, 'fromName') }}
+		</div>
+
+		<div>
+			<label for="fromEmail" class="block font-bold mb-1">Email</label>
+			<input id="fromEmail" name="fromEmail" type="email" required autocomplete="email"
+				value="{{ submission.fromEmail ?? '' }}" class="w-full px-4 py-3 rounded bg-white/5 border border-white/20">
+			{{ _self.errors(submission, 'fromEmail') }}
+		</div>
+
+		<div>
+			<label for="message" class="block font-bold mb-1">Message</label>
+			<textarea id="message" name="message" rows="6" required
+				class="w-full px-4 py-3 rounded bg-white/5 border border-white/20">{{ submission.message ?? '' }}</textarea>
+			{{ _self.errors(submission, 'message') }}
+		</div>
+
+		<button type="submit" class="btn btn-primary self-start">Send message</button>
+	</form>
+</div>
+{% endblock %}

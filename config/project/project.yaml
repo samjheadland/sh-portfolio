@@ -1,4 +1,4 @@
-dateModified: 1794597651
+dateModified: 1795709984
 elementSources:
   craft\elements\Entry:
     -
@@ -214,6 +214,16 @@ plugins:
     edition: standard
     enabled: true
     schemaVersion: 3.0.0.0
+  contact-form:
+    edition: standard
+    enabled: true
+    schemaVersion: 1.0.0
+    settings:
+      allowAttachments: ''
+      prependSender: 'On behalf of'
+      prependSubject: 'New message from Sam Headland'
+      successFlashMessage: 'Your message has been sent.'
+      toEmail: samheadland96@gmail.com
 system:
   edition: solo
   live: true
