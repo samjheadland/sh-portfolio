@@ -1,0 +1,46 @@
+{#
+	Everything in <head> except <title> (which stays in the layout so pages can extend it).
+	Adds a meta description and social sharing tags, taken from the entry's
+	Sub Heading and Hero image when it has them.
+#}
+{% set page = entry ?? null %}
+{% set description = (page.subHeading ?? null) ?: 'Sam Headland — Designer & Frontend Developer.' %}
+{% set imageField = page.image ?? null %}
+{% set shareImage = imageField ? imageField.eagerly().one() : null %}
+
+<meta charset="utf-8" />
+<meta name="viewport" content="initial-scale=1.0, user-scalable=yes">
+<meta name="HandheldFriendly" content="True" />
+<meta name="MobileOptimized" content="320" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<meta name="referrer" content="origin-when-cross-origin" />
+
+<meta name="description" content="{{ description }}" />
+
+{# Social sharing #}
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="{{ siteName }}" />
+<meta property="og:title" content="{{ page.title ?? siteName }}" />
+<meta property="og:description" content="{{ description }}" />
+<meta property="og:url" content="{{ page.url ?? craft.app.request.absoluteUrl }}" />
+{% if shareImage %}
+	<meta property="og:image" content="{{ shareImage.url('hero') }}" />
+{% endif %}
+<meta name="twitter:card" content="{{ shareImage ? 'summary_large_image' : 'summary' }}" />
+
+<link rel="icon" href="/favicon.ico" sizes="any" />
+<link rel="icon" href="/icon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<link rel="manifest" href="/manifest.webmanifest" />
+
+<link href="/output.css" rel="stylesheet">
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-86LVLS9XYB"></script>
+<script>
+	window.dataLayer = window.dataLayer || [];
+	function gtag(){dataLayer.push(arguments);}
+	gtag('js', new Date());
+
+	gtag('config', 'G-86LVLS9XYB');
+</script>

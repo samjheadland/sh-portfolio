@@ -1,3 +1,7 @@
-<div class="text-block ">
-  {{ entry.pageContent }}
+{# Content Builder: Text block. Expects `block`. #}
+{# Prefer `block.pageContent` (CKEditor); otherwise fall back to the plain text field as Markdown #}
+{% set pageContent = (block.pageContent is defined and block.pageContent) ? block.pageContent : (block.textBlock is defined ? block.textBlock|md : '') %}
+
+<div class="content-block text-block text-white">
+	<div class="prose prose-invert">{{ pageContent|raw }}</div>
 </div>

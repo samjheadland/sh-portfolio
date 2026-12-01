@@ -1,0 +1,40 @@
+{#
+	Page header: title, sub heading, categories and Visit website button.
+	Each part only shows when the entry has a value for it.
+
+	Usage:
+	{% include '_partials/pageHeader' %}
+
+	Options:
+	  showDate  Show the post date (default false)
+#}
+{% set subHeading = entry.subHeading ?? null %}
+{% set categoryField = entry.category ?? null %}
+{% set categories = categoryField ? categoryField.eagerly().all() : [] %}
+{% set websiteUrl = entry.websiteUrl ?? null %}
+
+<section class="container">
+	<div class="grid grid-cols-1 md:grid-cols-2 py-8 gap-6 items-center">
+		<div class="flex flex-col gap-4 py-10">
+			<h1 class="font-bold text-white m-0">{{ entry.title }}</h1>
+
+			{% if subHeading %}
+				<p class="text-white m-0">{{ subHeading }}</p>
+			{% endif %}
+
+			{% if showDate ?? false %}
+				<p class="text-text-muted text-sm m-0">
+					<time datetime="{{ entry.postDate|atom }}">{{ entry.postDate|date }}</time>
+				</p>
+			{% endif %}
+
+			{% include '_partials/tags' with { categories: categories } only %}
+
+			{% if websiteUrl %}
+				<div>
+					<a href="{{ websiteUrl }}" class="btn btn-primary" target="_blank" rel="noopener">Visit website</a>
+				</div>
+			{% endif %}
+		</div>
+	</div>
+</section>

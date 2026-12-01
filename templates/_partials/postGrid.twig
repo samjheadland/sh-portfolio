@@ -1,0 +1,21 @@
+{#
+	Grid of post teasers, with pagination when `pageInfo` is passed.
+
+	Usage:
+	{% include '_partials/postGrid' with { posts: posts, pageInfo: pageInfo } %}
+
+	Options:
+	  featured  Show the hero image on each card (default true)
+#}
+{% import '_utilities/teaser' as article %}
+{% set featured = featured ?? true %}
+
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+	{% for post in posts %}
+		{{ article.teaser({ post: post, featured: featured }) }}
+	{% endfor %}
+</div>
+
+{% if pageInfo ?? false %}
+	{% include '_partials/pagination' with { pageInfo: pageInfo } %}
+{% endif %}

@@ -1,0 +1,14 @@
+{#
+	Flash messages (e.g. "Thanks — I'll be in touch soon." after the contact form)
+	Success messages are green, errors are red.
+
+	Usage:
+	{% include '_partials/flashes' with { flashes: flashes } %}
+#}
+{% set flashes = flashes ?? craft.app.session.getAllFlashes(true) %}
+
+{% for level, flash in flashes %}
+	<div class="{{ level == 'error' ? 'bg-red-600 text-slate-50' : 'bg-accent text-navy' }} text-center" role="{{ level == 'error' ? 'alert' : 'status' }}">
+		<p class="{{ level }} container mx-auto p-2 text-md m-0">{{ flash }}</p>
+	</div>
+{% endfor %}

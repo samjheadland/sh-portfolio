@@ -1,6 +1,5 @@
 {% set entry = craft.entries.slug('home').one() %}
 {% extends "pages/default" %}
-{% import '_utilities/teaser' as article %}
 {% set postQuery = craft.entries.section('workPosts').limit(4) %}
 {% paginate postQuery as pageInfo, posts %}
 
@@ -13,8 +12,8 @@
 				<h2 class="text-3xl m-0">Designer & Frontend Developer</h2>
 				<p class="fade-up-3 text-[17px] font-light text-text-muted leading-[1.75]">Hi, I'm Sam. I design and build websites with over 7 years of experience — focused on products that genuinely make life easier for the people using them.</p>
 				<div class="flex gap-4">
-					<!--<a href="/about" class="inline-flex items-center gap-2 px-7 py-3 bg-accent text-navy rounded-full font-semibold text-sm hover:-translate-y-0.5 hover:shadow-[0_8px_24px_color-mix(in_srgb,#4ec9a0_25%,transparent)] transition-all no-underline">About</a>-->
-					<a href="#work" class="inline-flex items-center gap-2 px-7 py-3 bg-accent text-navy rounded-full font-semibold text-sm hover:-translate-y-0.5 hover:shadow-[0_8px_24px_color-mix(in_srgb,#4ec9a0_25%,transparent)] transition-all no-underline">Work</a>
+					<!--<a href="/about" class="btn-primary">About</a>-->
+					<a href="#work" class="btn-primary">Work</a>
 
 				</div>
 			</div>
@@ -92,24 +91,9 @@
 		<div class="flex items-baseline justify-center mb-12">
 			<h2 class="font-extrabold text-white text-center">Work</h2>
 		</div>
-		<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-			{% for post in posts %}
-				{{ article.teaser({post: post, featured: true}) }}
-			{% endfor %}
-		</div>
-		{% include '_partials/pagination' with { pageInfo: pageInfo } %}
+		{% include '_partials/postGrid' with { posts: posts, pageInfo: pageInfo } %}
 	</section>
 
 
-	<section class="container py-16">
-		<div class="bg-white p-16 rounded-xl text-center">
-			<h2 class="font-extrabold text-[clamp(2rem,3.5vw,3.2rem)] leading-[1.1] text-navy tracking-[-0.03em]">
-				Do you have a project in mind?
-			</h2>
-			<p>Whether it’s a full build, a redesign, or a “this isn’t working and I don’t know why,” I’d love to hear about it.
-			</p>
-			<a href="mailto:samheadland96@gmail.com" class="inline-flex items-center gap-2 px-7 py-3 bg-accent text-navy rounded-full font-semibold text-sm hover:-translate-y-0.5 hover:shadow-[0_8px_24px_color-mix(in_srgb,#4ec9a0_25%,transparent)] transition-all no-underline">Send me an email</a>
-
-		</div>
-	</section>
+	{% include '_partials/cta' with { url: 'mailto:samheadland96@gmail.com', label: 'Send me an email' } %}
 {% endblock %}

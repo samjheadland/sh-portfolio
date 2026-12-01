@@ -1,0 +1,17 @@
+{#
+	Call to action box
+	Usage:
+	{% include '_partials/cta' %}
+
+	Options (all optional):
+	  heading, body, url, label
+#}
+<section class="container py-16">
+	<div class="bg-white p-16 rounded-xl text-center">
+		<h2 class="font-extrabold text-[clamp(2rem,3.5vw,3.2rem)] leading-[1.1] text-navy tracking-[-0.03em]">
+			{{ heading ?? 'Do you have a project in mind?' }}
+		</h2>
+		<p>{{ body ?? 'Whether it’s a full build, a redesign, or a “this isn’t working and I don’t know why,” I’d love to hear about it.' }}</p>
+		<a href="{{ url ?? '/contact' }}" class="btn-primary">{{ label ?? 'Get in touch' }}</a>
+	</div>
+</section>

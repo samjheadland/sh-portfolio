@@ -1,6 +1,10 @@
-{% import '_utilities/image' as img %}
+{# Content Builder: Image block. Expects `block`. #}
+{% set image = block.image.one() %}
 
-<figure class="image-block my-12">
-  {% set assets = entry.image.eagerly().all() %}
-  {{img.pictures(assets) }}
-</figure>
+{% if image %}
+	<div class="content-block image-block">
+		<figure>
+			<img src="{{ image.url }}" alt="{{ image.alt }}"/>
+		</figure>
+	</div>
+{% endif %}

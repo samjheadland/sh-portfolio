@@ -1,0 +1,23 @@
+{#
+	Other posts from the same section as the current entry.
+	Shows nothing when there are no other posts.
+
+	Usage:
+	{% include '_partials/relatedPosts' with { heading: 'More work' } %}
+
+	Options:
+	  heading  Section heading (default 'More work')
+	  limit    Number of posts (default 2)
+#}
+{% set related = craft.entries
+	.section(entry.section.handle)
+	.id('not ' ~ entry.id)
+	.limit(limit ?? 2)
+	.all() %}
+
+{% if related|length %}
+	<section class="container py-16 border-t border-white/10">
+		<h2 class="font-bold text-2xl mb-6 text-white">{{ heading ?? 'More work' }}</h2>
+		{% include '_partials/postGrid' with { posts: related } only %}
+	</section>
+{% endif %}

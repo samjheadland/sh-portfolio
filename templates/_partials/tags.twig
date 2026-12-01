@@ -1,0 +1,14 @@
+{#
+	Category tags
+	Usage:
+	{% include '_partials/tags' with { categories: entry.category.eagerly().all() } %}
+#}
+{% set categories = categories ?? [] %}
+
+{% if categories|length %}
+	<div class="flex flex-wrap gap-2">
+		{% for category in categories %}
+			<span class="text-sm font-medium px-3.5 py-1.5 border border-accent/20 rounded-full text-text-muted bg-accent/5 hover:border-accent/50 hover:text-accent hover:bg-accent/8 transition-all cursor-default">{{ category.title }}</span>
+		{% endfor %}
+	</div>
+{% endif %}
